@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap UiTM</title>
+  <link rel="stylesheet" href="style2.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- DASHBOARD -->
+    <section id="screen-welcome" class="screen active">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-logo" src="C:\Users\ASUS\Documents\Sem2\ICT551\Project\logo.png" alt="UiTM Logo" />
+          <span class="brand-dot is-hidden"></span>
+          SkillSwap UiTM
+        </div>
+        <nav class="nav-links">
+          <button type="button" class="btn active" data-go="welcome">Dashboard</button>
+          <button type="button" class="btn" data-go="edit">Edit</button>
+          <a class="btn" href="search.html">Search</a>
+          <a class="btn" href="login.html">Logout</a>
+        </nav>
+      </header>
+
+      <main class="dashboard-main">
+        <div id="profile-nudge" class="nudge-banner">
+          Complete your faculty, skill, and contact info so peers can swap with you.
+        </div>
+
+        <div class="profile-row">
+          <div class="avatar-box" id="avatar-preview">No Image</div>
+          <div class="profile-info">
+            <h1 id="welcome-heading">WELCOME: Afiq</h1>
+            <div class="badges">
+              <span class="badge" id="badge-faculty">Faculty: -</span>
+              <span class="badge" id="badge-category">Category: -</span>
+              <span class="badge" id="badge-level">Level: -</span>
+              <button type="button" class="status-pill" id="btn-status" title="Click to toggle availability">
+                Open to Swap
+              </button>
+            </div>
+            <p class="profile-desc" id="hero-desc">No description saved yet.</p>
+            <div class="action-bar">
+              <button type="button" class="btn btn-blue" id="btn-detail">Detail</button>
+              <button type="button" class="btn btn-accent" id="btn-edit">Edit</button>
+              <a class="btn" href="search.html">Search Faculty</a>
+            </div>
+            <div class="contact-actions" style="margin-top: 12px; align-items: center;">
+              <span style="color: var(--muted); font-size: 0.9rem;">
+                Contact: <strong id="stat-contact" style="color: var(--accent);">-</strong>
+              </span>
+              <button type="button" class="mini-btn" id="btn-copy-contact">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-row" style="margin-top: 18px;">
+          <div class="stat">
+            <span>Saved Peers</span>
+            <strong id="stat-saved-count">0</strong>
+            <div class="contact-actions">
+              <a class="mini-btn" href="search.html">Browse Directory</a>
+            </div>
+          </div>
+
+          <div class="stat" style="grid-column: span 2;">
+            <span>Looking For</span>
+            <p id="want-to-learn-display" style="margin: 6px 0 10px; font-size: 0.98rem; color: var(--text);">
+              Not set yet.
+            </p>
+            <div class="contact-actions">
+              <button type="button" class="mini-btn" id="btn-edit-want">Edit Looking For</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- EDIT PROFILE (WITHOUT LOOKING FOR) -->
+    <section id="screen-edit" class="screen">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-logo" src="uitm-logo.png" alt="UiTM Logo" />
+          <span class="brand-dot is-hidden"></span>
+          Edit Profile
+        </div>
+        <nav class="nav-links">
+          <button type="button" class="btn" data-go="welcome">Dashboard</button>
+          <button type="button" class="btn active" data-go="edit">Edit</button>
+          <a class="btn" href="search.html">Search</a>
+          <a class="btn" href="login.html">Logout</a>
+        </nav>
+      </header>
+
+      <form id="profile-form" class="edit-main">
+        <div class="edit-grid">
+          <div class="pink-panel">
+            <h2>PERSONAL INFORMATION</h2>
+            <div class="photo-picker">
+              <div class="photo-thumb" id="edit-photo-preview">No Image</div>
+              <label class="file-label" for="photo-input">Upload Photo</label>
+              <input id="photo-input" type="file" accept="image/*" hidden />
+            </div>
+
+            <div class="form-row">
+              <label for="name">NAME:</label>
+              <input id="name" type="text" placeholder="Your name" />
+            </div>
+            <div class="form-row">
+              <label for="faculty">FACULTY:</label>
+              <select id="faculty">
+                <option value="">-- Select Faculty --</option>
+                <option value="FSKM">FSKM</option>
+                <option value="FSSR">FSSR</option>
+                <option value="FSR">FSR</option>
+                <option value="FSG">FSG</option>
+                <option value="FKE">FKE</option>
+                <option value="FBM">FBM</option>
+                <option value="FAD">FAD</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="contact">PHONE / TELEGRAM:</label>
+              <input id="contact" type="text" placeholder="01x-xxxxxxx or @username" />
+            </div>
+          </div>
+
+          <div class="pink-panel">
+            <h2>WHAT SKILL CAN YOU TEACH?</h2>
+            <div class="form-row">
+              <label>CATEGORY:</label>
+              <div class="radio-group">
+                <label for="cat-academic">
+                  <input id="cat-academic" type="radio" name="category" value="Academic Subject" />
+                  Academic Subject
+                </label>
+                <label for="cat-soft">
+                  <input id="cat-soft" type="radio" name="category" value="Non/Soft Skill" />
+                  Non/Soft Skill
+                </label>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="skill-name">SUBJECT / SKILL:</label>
+              <input id="skill-name" type="text" placeholder="e.g. Math404" />
+            </div>
+            <div class="form-row">
+              <label for="skill-level">SKILL LEVEL:</label>
+              <select id="skill-level">
+                <option value="">-- Select --</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="availability">AVAILABILITY:</label>
+              <select id="availability">
+                <option value="Open to Swap">Open to Swap</option>
+                <option value="Busy">Busy</option>
+              </select>
+            </div>
+            <div class="form-row top">
+              <label for="description">DESCRIPTION:</label>
+              <textarea id="description" placeholder="Short note about your skill"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="edit-footer">
+          <button type="submit" class="btn btn-accent">Save</button>
+          <button type="button" class="btn" id="btn-back">Back</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- USER DETAILS MODAL (TABLE LAYOUT) -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-card detail-card">
+      <div class="modal-head" id="detail-modal-title">User Details</div>
+      <div id="detail-img-wrap" class="modal-img-wrap detail-photo-wrap">
+        <img id="detail-photo" alt="Profile photo" />
+      </div>
+      <div class="modal-body detail-table-wrap">
+        <table class="detail-table">
+          <tbody id="detail-table-body"></tbody>
+        </table>
+      </div>
+      <div class="modal-foot" style="gap: 10px;">
+        <button type="button" class="btn" id="btn-modal-copy">Copy Contact</button>
+        <button type="button" class="btn btn-accent" id="btn-close-modal">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEPARATE LOOKING FOR EDIT MODAL -->
+  <div id="want-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="want-modal-title">
+    <div class="modal-card">
+      <div class="modal-head" id="want-modal-title">Edit Looking For</div>
+      <form id="want-form" class="modal-body">
+        <div class="form-row" style="margin-bottom: 0;">
+          <label for="want-modal-input">WHAT DO YOU WANT TO LEARN?</label>
+          <input id="want-modal-input" type="text" placeholder="e.g. ICT551, Figma basics, SQL joins" />
+        </div>
+        <div class="modal-foot" style="padding: 16px 0 0; gap: 10px;">
+          <button type="button" class="btn" id="btn-cancel-want">Cancel</button>
+          <button type="submit" class="btn btn-accent">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "skillswap_profile_v1";
+    const SAVED_KEY = "skillswap_saved_peers_v1";
+
+    const defaultData = {
+      name: "", faculty: "", contact: "", category: "",
+      skillName: "", skillLevel: "", wantToLearn: "",
+      availability: "Open to Swap", description: "", photoDataUrl: ""
+    };
+
+    function loadData() {
+      try { return { ...defaultData, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
+      catch { return { ...defaultData }; }
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getSavedPeersCount() {
+      try {
+        const list = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+        return Array.isArray(list) ? list.length : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function formatDisplayName(raw) {
+      const trimmed = (raw || "").trim();
+      if (!trimmed) return "Your Name";
+      return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    async function copyText(value, successMsg = "Copied") {
+      if (!value) {
+        showToast("Nothing to copy yet");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(value);
+        showToast(successMsg);
+      } catch {
+        showToast("Copy failed—select text manually");
+      }
+    }
+
+    let profile = loadData();
+    let pendingPhoto = profile.photoDataUrl;
+    let selectedCategory = profile.category || "";
+
+    const welcomeScreen = document.getElementById("screen-welcome");
+    const editScreen = document.getElementById("screen-edit");
+
+    const detailModal = document.getElementById("detail-modal");
+    const detailImgWrap = document.getElementById("detail-img-wrap");
+    const detailPhoto = document.getElementById("detail-photo");
+    const detailTableBody = document.getElementById("detail-table-body");
+    const closeDetailBtn = document.getElementById("btn-close-modal");
+
+    const wantModal = document.getElementById("want-modal");
+    const wantModalInput = document.getElementById("want-modal-input");
+    const cancelWantBtn = document.getElementById("btn-cancel-want");
+
+    const categoryRadios = [...document.querySelectorAll('input[name="category"]')];
+
+    function setPhoto(el, dataUrl) {
+      el.innerHTML = dataUrl ? `<img src="${dataUrl}" alt="Profile photo" />` : "No Image";
+    }
+
+    function go(screen) {
+      welcomeScreen.classList.toggle("active", screen === "welcome");
+      editScreen.classList.toggle("active", screen === "edit");
+    }
+
+    function syncCategoryRadios(value) {
+      selectedCategory = value || "";
+      categoryRadios.forEach((r) => {
+        r.checked = r.value === selectedCategory;
+      });
+    }
+
+    categoryRadios.forEach((r) => {
+      r.addEventListener("change", () => {
+        if (r.checked) selectedCategory = r.value;
+      });
+    });
+
+    function renderWelcome() {
+      document.getElementById("welcome-heading").textContent = `WELCOME: ${formatDisplayName(profile.name)}`;
+      document.getElementById("badge-faculty").textContent = `Faculty: ${profile.faculty || "-"}`;
+      document.getElementById("badge-category").textContent = `Category: ${profile.category || "-"}`;
+      document.getElementById("badge-level").textContent = `Level: ${profile.skillLevel || "-"}`;
+
+      const statusBtn = document.getElementById("btn-status");
+      const isBusy = profile.availability === "Busy";
+      statusBtn.textContent = isBusy ? "Busy" : "Open to Swap";
+      statusBtn.classList.toggle("busy", isBusy);
+
+      document.getElementById("hero-desc").textContent = profile.description || "No description saved yet.";
+      document.getElementById("stat-contact").textContent = profile.contact || "-";
+      document.getElementById("stat-saved-count").textContent = String(getSavedPeersCount());
+      document.getElementById("want-to-learn-display").textContent = profile.wantToLearn || "Not set yet.";
+
+      const isIncomplete = !(profile.faculty && profile.skillName && profile.contact);
+      document.getElementById("profile-nudge").classList.toggle("show", isIncomplete);
+
+      setPhoto(document.getElementById("avatar-preview"), profile.photoDataUrl);
+    }
+
+    function openEdit() {
+      document.getElementById("name").value = profile.name;
+      document.getElementById("faculty").value = profile.faculty;
+      document.getElementById("contact").value = profile.contact;
+      document.getElementById("skill-name").value = profile.skillName;
+      document.getElementById("skill-level").value = profile.skillLevel;
+      document.getElementById("availability").value = profile.availability || "Open to Swap";
+      document.getElementById("description").value = profile.description;
+      syncCategoryRadios(profile.category);
+      pendingPhoto = profile.photoDataUrl;
+      setPhoto(document.getElementById("edit-photo-preview"), pendingPhoto);
+      go("edit");
+    }
+
+    function openWantModal() {
+      wantModalInput.value = profile.wantToLearn || "";
+      wantModal.classList.add("open");
+      wantModalInput.focus();
+    }
+
+    function closeWantModal() {
+      wantModal.classList.remove("open");
+    }
+
+    function closeDetailModal() {
+      detailModal.classList.remove("open");
+    }
+
+    function addDetailRow(label, value, type = "text") {
+      const tr = document.createElement("tr");
+      const th = document.createElement("th");
+      const td = document.createElement("td");
+      th.textContent = label;
+
+      if (type === "status") {
+        const pill = document.createElement("span");
+        const isBusy = value === "Busy";
+        pill.className = `detail-pill ${isBusy ? "busy" : "open"}`;
+        pill.textContent = value || "Open to Swap";
+        td.appendChild(pill);
+      } else if (type === "accent") {
+        td.className = "detail-accent";
+        td.textContent = value || "-";
+      } else {
+        td.textContent = value || "-";
+      }
+
+      tr.append(th, td);
+      detailTableBody.appendChild(tr);
+    }
+
+    document.querySelectorAll("[data-go]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.go === "edit") openEdit();
+        else { renderWelcome(); go("welcome"); }
+      });
+    });
+
+    document.getElementById("btn-edit").addEventListener("click", openEdit);
+    document.getElementById("btn-edit-want").addEventListener("click", openWantModal);
+    document.getElementById("btn-back").addEventListener("click", () => go("welcome"));
+
+    document.getElementById("want-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      profile = {
+        ...profile,
+        wantToLearn: wantModalInput.value.trim()
+      };
+      saveData(profile);
+      renderWelcome();
+      closeWantModal();
+      showToast("Looking For updated");
+    });
+
+    cancelWantBtn.addEventListener("click", closeWantModal);
+    wantModal.addEventListener("click", (e) => { if (e.target === wantModal) closeWantModal(); });
+
+    document.getElementById("btn-status").addEventListener("click", () => {
+      profile.availability = profile.availability === "Busy" ? "Open to Swap" : "Busy";
+      saveData(profile);
+      renderWelcome();
+      showToast(`Status: ${profile.availability}`);
+    });
+
+    document.getElementById("btn-copy-contact").addEventListener("click", () => {
+      copyText(profile.contact, "Contact copied");
+    });
+
+    document.getElementById("btn-modal-copy").addEventListener("click", () => {
+      copyText(profile.contact, "Contact copied");
+    });
+
+    document.getElementById("photo-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingPhoto = String(reader.result || "");
+        setPhoto(document.getElementById("edit-photo-preview"), pendingPhoto);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("profile-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const checked = categoryRadios.find((r) => r.checked);
+      const finalCategory = checked ? checked.value : selectedCategory;
+      profile = {
+        ...profile,
+        name: document.getElementById("name").value.trim(),
+        faculty: document.getElementById("faculty").value,
+        contact: document.getElementById("contact").value.trim(),
+        category: finalCategory,
+        skillName: document.getElementById("skill-name").value.trim(),
+        skillLevel: document.getElementById("skill-level").value,
+        availability: document.getElementById("availability").value,
+        description: document.getElementById("description").value.trim(),
+        photoDataUrl: pendingPhoto
+      };
+      saveData(profile);
+      renderWelcome();
+      go("welcome");
+      showToast("Saved to browser");
+    });
+
+    document.getElementById("btn-detail").addEventListener("click", () => {
+      if (profile.photoDataUrl) {
+        detailPhoto.src = profile.photoDataUrl;
+        detailImgWrap.classList.add("show");
+      } else {
+        detailPhoto.removeAttribute("src");
+        detailImgWrap.classList.remove("show");
+      }
+
+      detailTableBody.innerHTML = "";
+      addDetailRow("Name", `${formatDisplayName(profile.name)} (You)`, "accent");
+      addDetailRow("Status", profile.availability || "Open to Swap", "status");
+      addDetailRow("Faculty", profile.faculty || "-");
+      addDetailRow("Contact", profile.contact || "-", "accent");
+      addDetailRow("Category", profile.category || "-");
+      addDetailRow("Skill", profile.skillName || "-");
+      addDetailRow("Level", profile.skillLevel || "-");
+      addDetailRow("Looking For", profile.wantToLearn || "-");
+      addDetailRow("Description", profile.description || "-");
+
+      detailModal.classList.add("open");
+      closeDetailBtn.focus();
+    });
+
+    closeDetailBtn.addEventListener("click", closeDetailModal);
+    detailModal.addEventListener("click", (e) => { if (e.target === detailModal) closeDetailModal(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (detailModal.classList.contains("open")) closeDetailModal();
+        if (wantModal.classList.contains("open")) closeWantModal();
+      }
+    });
+
+    document.querySelectorAll(".brand-logo").forEach((img) => {
+      const dot = img.parentElement?.querySelector(".brand-dot");
+      const showFallback = () => {
+        img.classList.add("is-hidden");
+        dot?.classList.remove("is-hidden");
+      };
+      img.addEventListener("error", showFallback);
+      if (img.complete && img.naturalWidth === 0) showFallback();
+    });
+
+    renderWelcome();
+  </script>
+</body>
+</html>

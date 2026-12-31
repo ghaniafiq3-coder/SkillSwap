@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap - Search by Faculty</title>
+  <link rel="stylesheet" href="style2.css" />
+</head>
+<body>
+  <div class="page">
+    <section class="screen active">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-logo" src="C:\Users\ASUS\Documents\Sem2\ICT551\Project\logo.png" alt="UiTM Logo" />
+          <span class="brand-dot is-hidden"></span>
+          SkillSwap Directory
+        </div>
+        <nav class="nav-links">
+          <a class="btn" href="SkillSwap.html">Dashboard</a>
+          <a class="btn active" href="search.html">Search</a>
+          <a class="btn" href="login.html">Logout</a>
+        </nav>
+      </header>
+
+      <main class="search-main">
+        <div class="search-header">
+          <h1>Search Peers by Faculty</h1>
+          <div class="filter-box" style="flex-wrap: wrap; gap: 10px;">
+            <input
+              id="keyword-input"
+              type="search"
+              placeholder="Search name, skill, course..."
+              style="padding: 8px 12px; border-radius: 7px; border: 1px solid var(--border); background: #fff; color: #111; min-width: 210px;"
+            />
+
+            <select id="faculty-select">
+              <option value="">All Faculties</option>
+              <option value="FSKM">FSKM</option>
+              <option value="FSSR">FSSR</option>
+              <option value="FSR">FSR</option>
+              <option value="FSG">FSG</option>
+              <option value="FKE">FKE</option>
+              <option value="FBM">FBM</option>
+              <option value="FAD">FAD</option>
+            </select>
+
+            <select id="category-select">
+              <option value="">All Categories</option>
+              <option value="Academic Subject">Academic Subject</option>
+              <option value="Non/Soft Skill">Non/Soft Skill</option>
+            </select>
+
+            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer;">
+              <input type="checkbox" id="open-only" />
+              Open only
+            </label>
+
+            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer;">
+              <input type="checkbox" id="saved-only" />
+              Saved
+            </label>
+
+            <button type="button" class="btn" id="btn-reset-filters">Reset</button>
+            <span class="count-text" id="search-count"></span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Faculty</th>
+                <th>Skill</th>
+                <th>Level</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="peer-tbody"></tbody>
+          </table>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- USER DETAILS MODAL (TABLE LAYOUT) -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-card detail-card">
+      <div class="modal-head" id="detail-modal-title">User Details</div>
+      <div id="detail-img-wrap" class="modal-img-wrap detail-photo-wrap">
+        <img id="detail-photo" alt="Profile photo" />
+      </div>
+      <div class="modal-body detail-table-wrap">
+        <table class="detail-table">
+          <tbody id="detail-table-body"></tbody>
+        </table>
+      </div>
+      <div class="modal-foot" style="gap: 10px;">
+        <button type="button" class="btn" id="btn-modal-copy">Copy Contact</button>
+        <button type="button" class="btn btn-accent" id="btn-close-modal">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "skillswap_profile_v1";
+    const SAVED_KEY = "skillswap_saved_peers_v1";
+
+    const samplePeers = [
+      { id: "p1", name: "Alya", faculty: "FSKM", contact: "@Alya_fskm", category: "Academic Subject", skillName: "CSC404 (C++ Programming)", skillLevel: "Advanced", availability: "Open to Swap", description: "Lab exercises, pointers, and OOP revision.", photoDataUrl: "Alya.jpeg"},
+      { id: "p2", name: "Heidi", faculty: "FBM", contact: "@Heidiy_fbm", category: "Non/Soft Skill", skillName: "Public Speaking", skillLevel: "Intermediate", availability: "Busy", description: "Slide structure and pitch practice.", photoDataUrl: "Heidi.jpeg" },
+      { id: "p3", name: "Amal Firdaus", faculty: "FKE", contact: "013-5550192", category: "Academic Subject", skillName: "MAT421 Calculus", skillLevel: "Advanced", availability: "Open to Swap", description: "Past-year walkthroughs and integration.", photoDataUrl: "Daus.jpeg" },
+      { id: "p4", name: "Nurul Shuhada", faculty: "FAD", contact: "@Shuda_design", category: "Non/Soft Skill", skillName: "Figma & Posters", skillLevel: "Advanced", availability: "Open to Swap", description: "UI layouts, grids, and color palettes.", photoDataUrl: "" },
+      { id: "p5", name: "Farah Hanim", faculty: "FSKM", contact: "012-4410821", category: "Academic Subject", skillName: "ISP550 Web Dev", skillLevel: "Intermediate", availability: "Open to Swap", description: "HTML, CSS flex/grid, and DOM basics.", photoDataUrl: "" },
+      { id: "p6", name: "Amirul Hakim", faculty: "FSKM", contact: "@amirul_db", category: "Academic Subject", skillName: "CSC574 Database", skillLevel: "Advanced", availability: "Open to Swap", description: "ERD normalization, SQL joins, and Access.", photoDataUrl: "" },
+      { id: "p7", name: "Nadia Syahirah", faculty: "FBM", contact: "019-7723104", category: "Non/Soft Skill", skillName: "Excel & Dashboards", skillLevel: "Advanced", availability: "Open to Swap", description: "Pivot tables, XLOOKUP, and clean charts.", photoDataUrl: "" },
+      { id: "p8", name: "Zulkifli Razak", faculty: "FKE", contact: "@zul_circuits", category: "Academic Subject", skillName: "ELE412 Circuit Theory", skillLevel: "Intermediate", availability: "Busy", description: "Nodal analysis and phasor practice.", photoDataUrl: "" },
+      { id: "p9", name: "Dayangku Sofia", faculty: "FAD", contact: "@sofia_illust", category: "Non/Soft Skill", skillName: "Canva & Branding", skillLevel: "Intermediate", availability: "Open to Swap", description: "Pitch decks, icons, and social templates.", photoDataUrl: "" },
+      { id: "p10", name: "Hafizuddin", faculty: "FSR", contact: "017-6091145", category: "Academic Subject", skillName: "STA404 Statistics", skillLevel: "Intermediate", availability: "Open to Swap", description: "Hypothesis testing and SPSS output notes.", photoDataUrl: "" },
+      { id: "p11", name: "Aina Mardhiah", faculty: "FSSR", contact: "@aina_research", category: "Non/Soft Skill", skillName: "Academic Writing", skillLevel: "Advanced", availability: "Open to Swap", description: "Literature review flow and APA citations.", photoDataUrl: "" },
+      { id: "p12", name: "Syafiqah Nor", faculty: "FSG", contact: "011-2890441", category: "Academic Subject", skillName: "CHM420 Organic Chem", skillLevel: "Beginner", availability: "Open to Swap", description: "Reaction mechanisms and flashcards.", photoDataUrl: "" },
+      { id: "p13", name: "Luqman Nul Hakim", faculty: "FSKM", contact: "@luqman_net", category: "Academic Subject", skillName: "ITT440 Networking", skillLevel: "Advanced", availability: "Open to Swap", description: "Subnetting, VLANs, and Packet Tracer.", photoDataUrl: "" },
+      { id: "p14", name: "Balqis Humaira", faculty: "FBM", contact: "@balqis_pitch", category: "Non/Soft Skill", skillName: "Resume & Interview", skillLevel: "Intermediate", availability: "Busy", description: "STAR answers and portfolio review.", photoDataUrl: "" },
+      { id: "p15", name: "Izzat Syamil", faculty: "FKE", contact: "014-8821903", category: "Academic Subject", skillName: "MAT406 Differential Eq", skillLevel: "Advanced", availability: "Open to Swap", description: "First/second order ODE drills.", photoDataUrl: "" },
+      { id: "p16", name: "Qistina Zahra", faculty: "FAD", contact: "@qistina_video", category: "Non/Soft Skill", skillName: "CapCut & Editing", skillLevel: "Intermediate", availability: "Open to Swap", description: "Pacing, captions, and reel hooks.", photoDataUrl: "" },
+      { id: "p17", name: "Harith Iskandar", faculty: "FSR", contact: "@harith_ops", category: "Non/Soft Skill", skillName: "Time Management", skillLevel: "Beginner", availability: "Open to Swap", description: "Notion study boards and exam sprints.", photoDataUrl: "" },
+      { id: "p18", name: "Emilia Roslan", faculty: "FSSR", contact: "016-3309182", category: "Academic Subject", skillName: "ECO415 Microeconomics", skillLevel: "Intermediate", availability: "Open to Swap", description: "Elasticity graphs and past-year sets.", photoDataUrl: "" },
+      { id: "p19", name: "Danish Aiman", faculty: "FSG", contact: "@danish_env", category: "Academic Subject", skillName: "BIO410 Cell Biology", skillLevel: "Intermediate", availability: "Busy", description: "Diagram recall and lab summaries.", photoDataUrl: "" },
+      { id: "p20", name: "Shahirah Azman", faculty: "FSKM", contact: "018-9941205", category: "Academic Subject", skillName: "MAT404 Calculus II", skillLevel: "Advanced", availability: "Open to Swap", description: "Series convergence and partial fractions.", photoDataUrl: "" },
+      { id: "p21", name: "Nazmi Firdaus", faculty: "FBM", contact: "@nazmi_excel", category: "Academic Subject", skillName: "FIN420 Corporate Fin", skillLevel: "Intermediate", availability: "Open to Swap", description: "NPV, WACC, and ratio walkthroughs.", photoDataUrl: "" },
+      { id: "p22", name: "Rania Sofea", faculty: "FAD", contact: "@rania_typo", category: "Non/Soft Skill", skillName: "Poster Layout", skillLevel: "Advanced", availability: "Open to Swap", description: "Hierarchy, spacing, and print export.", photoDataUrl: "" },
+      { id: "p23", name: "Fikri Zulkarnain", faculty: "FKE", contact: "012-7740119", category: "Non/Soft Skill", skillName: "LaTeX Reports", skillLevel: "Intermediate", availability: "Open to Swap", description: "Clean FYP/lab report templates.", photoDataUrl: "" },
+      { id: "p24", name: "Yasmin Batrisyia", faculty: "FSR", contact: "@yasmin_eng", category: "Non/Soft Skill", skillName: "English Proofreading", skillLevel: "Advanced", availability: "Open to Swap", description: "Grammar polish and clarity edits.", photoDataUrl: "" }
+    ];
+
+    function loadProfile() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+
+    function loadSavedIds() {
+      try { return new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]")); }
+      catch { return new Set(); }
+    }
+
+    function saveSavedIds(set) {
+      localStorage.setItem(SAVED_KEY, JSON.stringify([...set]));
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    async function copyContactValue(value) {
+      if (!value || value === "-") {
+        showToast("No contact saved yet");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(value);
+        showToast("Contact copied");
+      } catch {
+        showToast("Copy failed—select contact manually");
+      }
+    }
+
+    const keywordEl = document.getElementById("keyword-input");
+    const facultyEl = document.getElementById("faculty-select");
+    const categoryEl = document.getElementById("category-select");
+    const openOnlyEl = document.getElementById("open-only");
+    const savedOnlyEl = document.getElementById("saved-only");
+    const resetBtn = document.getElementById("btn-reset-filters");
+    const tbody = document.getElementById("peer-tbody");
+    const countEl = document.getElementById("search-count");
+
+    const modal = document.getElementById("detail-modal");
+    const modalImgWrap = document.getElementById("detail-img-wrap");
+    const modalPhoto = document.getElementById("detail-photo");
+    const modalTableBody = document.getElementById("detail-table-body");
+    const closeModalBtn = document.getElementById("btn-close-modal");
+    let activeModalContact = "";
+
+    modalPhoto.addEventListener("error", () => {
+      modalPhoto.removeAttribute("src");
+      modalImgWrap.classList.remove("show");
+    });
+
+    function addDetailRow(label, value, type = "text") {
+      const tr = document.createElement("tr");
+      const th = document.createElement("th");
+      const td = document.createElement("td");
+      th.textContent = label;
+
+      if (type === "status") {
+        const pill = document.createElement("span");
+        const isBusy = value === "Busy";
+        pill.className = `detail-pill ${isBusy ? "busy" : "open"}`;
+        pill.textContent = value || "Open to Swap";
+        td.appendChild(pill);
+      } else if (type === "accent") {
+        td.className = "detail-accent";
+        td.textContent = value || "-";
+      } else {
+        td.textContent = value || "-";
+      }
+
+      tr.append(th, td);
+      modalTableBody.appendChild(tr);
+    }
+
+    function getPeers() {
+      const profile = loadProfile();
+      const list = [...samplePeers];
+      if (profile.name || profile.faculty || profile.skillName) {
+        list.unshift({
+          ...profile,
+          id: "self_profile",
+          name: `${profile.name || "You"} (You)`,
+          availability: profile.availability || "Open to Swap"
+        });
+      }
+      return list;
+    }
+
+    function openModal(peer) {
+      activeModalContact = peer.contact || "";
+
+      const photoSrc = (peer.photoDataUrl || "").trim();
+      if (photoSrc) {
+        modalImgWrap.classList.add("show");
+        modalPhoto.src = photoSrc;
+      } else {
+        modalPhoto.removeAttribute("src");
+        modalImgWrap.classList.remove("show");
+      }
+
+      modalTableBody.innerHTML = "";
+      addDetailRow("Name", peer.name || "-", "accent");
+      addDetailRow("Status", peer.availability || "Open to Swap", "status");
+      addDetailRow("Faculty", peer.faculty || "-");
+      addDetailRow("Contact", peer.contact || "-", "accent");
+      addDetailRow("Category", peer.category || "-");
+      addDetailRow("Skill", peer.skillName || "-");
+      addDetailRow("Level", peer.skillLevel || "-");
+      if (peer.wantToLearn) {
+        addDetailRow("Looking For", peer.wantToLearn);
+      }
+      addDetailRow("Description", peer.description || "-");
+
+      modal.classList.add("open");
+      closeModalBtn.focus();
+    }
+
+    function closeModal() { modal.classList.remove("open"); }
+
+    function render() {
+      const query = keywordEl.value.trim().toLowerCase();
+      const faculty = facultyEl.value;
+      const category = categoryEl.value;
+      const openOnly = openOnlyEl.checked;
+      const savedOnly = savedOnlyEl.checked;
+      const savedIds = loadSavedIds();
+
+      const all = getPeers();
+      const rows = all.filter((p) => {
+        if (faculty && p.faculty !== faculty) return false;
+        if (category && p.category !== category) return false;
+        if (openOnly && (p.availability || "Open to Swap") === "Busy") return false;
+        if (savedOnly && !savedIds.has(p.id)) return false;
+        if (query) {
+          const hay = `${p.name} ${p.faculty} ${p.skillName} ${p.skillLevel} ${p.category} ${p.description}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      tbody.innerHTML = "";
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6">No matching peers found.</td></tr>`;
+      } else {
+        rows.forEach((p) => {
+          const status = p.availability || "Open to Swap";
+          const statusClass = status === "Busy" ? "status-pill busy" : "status-pill";
+          const isSaved = savedIds.has(p.id);
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${p.name || "-"}</td>
+            <td>${p.faculty || "-"}</td>
+            <td>${p.skillName || "-"}</td>
+            <td>${p.skillLevel || "-"}</td>
+            <td><span class="${statusClass}">${status}</span></td>
+            <td style="white-space: nowrap; display: flex; gap: 6px;">
+              <button type="button" class="btn btn-blue btn-view">View</button>
+              <button type="button" class="mini-btn btn-save">${isSaved ? "Saved" : "Save"}</button>
+            </td>
+          `;
+
+          tr.querySelector(".btn-view").addEventListener("click", () => openModal(p));
+          tr.querySelector(".btn-save").addEventListener("click", () => {
+            const nextSaved = loadSavedIds();
+            if (nextSaved.has(p.id)) {
+              nextSaved.delete(p.id);
+              showToast("Removed from saved");
+            } else {
+              nextSaved.add(p.id);
+              showToast("Saved peer");
+            }
+            saveSavedIds(nextSaved);
+            render();
+          });
+
+          tbody.appendChild(tr);
+        });
+      }
+      countEl.textContent = `${rows.length} of ${all.length}`;
+    }
+
+    resetBtn.addEventListener("click", () => {
+      keywordEl.value = "";
+      facultyEl.value = "";
+      categoryEl.value = "";
+      openOnlyEl.checked = false;
+      savedOnlyEl.checked = false;
+      render();
+    });
+
+    [keywordEl, facultyEl, categoryEl, openOnlyEl, savedOnlyEl].forEach((el) => {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+
+    document.getElementById("btn-modal-copy").addEventListener("click", () => {
+      copyContactValue(activeModalContact);
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    document.querySelectorAll(".brand-logo").forEach((img) => {
+      const dot = img.parentElement?.querySelector(".brand-dot");
+      const showFallback = () => {
+        img.classList.add("is-hidden");
+        dot?.classList.remove("is-hidden");
+      };
+      img.addEventListener("error", showFallback);
+      if (img.complete && img.naturalWidth === 0) showFallback();
+    });
+
+    render();
+  </script>
+</body>
+</html>

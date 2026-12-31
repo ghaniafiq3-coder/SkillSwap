@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap - Login</title>
+  <link rel="stylesheet" href="style2.css" />
+</head>
+<body>
+  <div class="page">
+    <section class="screen active">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-logo" src="logo.png" alt="UiTM Logo" />
+          <span class="brand-dot is-hidden"></span>
+          SkillSwap UiTM
+        </div>
+      </header>
+
+      <main class="auth-main">
+        <div class="auth-card">
+          <h1>Login!</h1>
+
+          <div class="auth-field">
+            <label for="login-email">Email:</label>
+            <input id="login-email" type="text" placeholder="Enter your email" />
+          </div>
+
+          <div class="auth-field">
+            <label for="login-password">Password:</label>
+            <input id="login-password" type="password" placeholder="Enter your password" />
+          </div>
+
+          <div class="auth-submit">
+            <a class="btn btn-accent" href="SkillSwap.html">Login</a>
+          </div>
+
+          <p class="auth-switch">
+            Don't have account? <a href="signup.html">Sign up</a>
+          </p>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script>
+    const logo = document.querySelector(".brand-logo");
+    const dot = document.querySelector(".brand-dot");
+    if (logo && dot) {
+      const fallback = () => {
+        logo.classList.add("is-hidden");
+        dot.classList.remove("is-hidden");
+      };
+      logo.addEventListener("error", fallback);
+      if (logo.complete && logo.naturalWidth === 0) fallback();
+    }
+  </script>
+</body>
+</html>
